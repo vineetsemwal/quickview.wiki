@@ -53,8 +53,7 @@ IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
 adding the item to quickview also means a new row will be rendered.
 
 **AjaxItemsNavigator**.
-AjaxItemsNavigator which is provided which quickview creates new rows on click.It is like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
-
+It is provided which quickview ,it creates new rows on click.It works like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
 
         AjaxItemsNavigator navigator=new AjaxItemsNavigator("navigator",quickView);
         add(navigator) ;
