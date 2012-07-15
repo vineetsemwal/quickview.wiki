@@ -64,7 +64,7 @@ Quickview works well with PagingNavigator/AjaxPagingNavigator or in any other sc
 
 for example to use with AjaxPagingNavigator
 
-` IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
+ IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
         final int itemsPerRequest=4;//rows created per request
         final ReUse reuse= ReUse.DEFAULT_PAGING;//default reuse strategy that should be used with pagingnavigator
 
@@ -81,7 +81,6 @@ for example to use with AjaxPagingNavigator
         AjaxPagingNavigator navigator=new AjaxPagingNavigator("navigator",quickView);
         add(navigator) ;
 
-`
 there is nothing new to explain ,just create quickview and pass it on to the navigator like you do with dataview.
 
 Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
