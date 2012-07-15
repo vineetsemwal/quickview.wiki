@@ -21,7 +21,7 @@ there are some very simple examples provided in the bundle you downloaded which 
 QuickView solves this problem for almost all of these scenarios,it can just render new row(s) as the last element(s) or as the first element without the need to rerender the whole of repeater,similarly you can remove the row/rows.the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to a reuse constant which is just an enum.the behavior of quickview depends on this enum.
 an example in quickview bundle adds a row at the end 
 
-`
+
 IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
@@ -49,7 +49,7 @@ creates new item
         };
         addLink.setOutputMarkupId(true);
         add(addLink);
-`
+
 
  the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(id,modelobject) where id is the newid that you can get by quickview.newChildId().
 adding the item to quickview also means a new row will be rendered.
