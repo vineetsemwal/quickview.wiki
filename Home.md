@@ -9,7 +9,8 @@ You can see the tags here https://github.com/vineetsemwal/quickview/tags ,downlo
             <artifactId>wicket-quickview</artifactId>
 
             <version>1.5.7 or 6.0.0-beta2 etc </version>
-   </dependency>`
+   </dependency>
+`
   
       
 if you want the latest development code you can clone the branch which suits you.
