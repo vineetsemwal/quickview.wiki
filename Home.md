@@ -90,7 +90,7 @@ there is nothing new to explain ,just create quickview and pass it on to the nav
 http://wicketinaction.com/2008/10/repainting-only-newly-created-repeater-items-via-ajax/
 
 
-**thanks to heapifyman** (https://github.com/heapifyman) **,he ported the quickview to wicket 1.5 which is no small contribution/task. **
+**thanks to heapifyman** (https://github.com/heapifyman) ** ,** he is the one who ported the quickview to wicket 1.5 which is no small contribution/task. **
 
 
  Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
