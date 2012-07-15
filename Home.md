@@ -1,1 +1,88 @@
-Welcome to the quickview wiki!
+QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remove the rows without the need to re-render the whole repeater again when used with ajax components like AjaxLink or 
+**Installation**
+You can see the tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0-beta2 ,it is for wicket 6.0.0-beta2 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
+**mvn install** that will install the quickview for you. to use it in your project.
+
+`
+         <dependency>
+            <groupId>com.repeater</groupId>
+            <artifactId>wicket-quickview</artifactId>
+            <version> the version you opted for like 1.5.7 or 6.0.0-beta2 etc </version>
+        </dependency>
+`
+if you want the latest development code you can clone the branch which suits you.
+there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
+
+**Why is it useful?**
+ The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you render the whole repeater again or say if you remove a row you can only show that to a user by rendering the whole repeater again,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
+QuickView solves this problem for almost all of these scenarios,it can just render new row(s) as the last element(s) or as the first element without the need to rerender the whole of repeater,similarly you can remove the row/rows.the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to a reuse constant which is just an enum.the behavior of quickview depends on this enum.
+an example in quickview bundle adds a row at the end 
+
+`
+IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
+        WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
+        numbers.setOutputMarkupId(true);  //needed for ajax
+        final QuickView<Integer> number = new QuickView<Integer>("number", data, ReUse.DEFAULT_ITEMSNAVIGATION) {
+            @Override
+            protected void populate(Item<Integer> item) {
+                item.add(new Label("display", item.getModel()));
+            }
+        };
+        numbers.add(number);
+        add(numbers);
+
+        AjaxLink addLink = new AjaxLink("addLink") {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                int newObject=list.get(list.size()-1) +1; //a model object
+                list.add( newObject);
+/** 
+creates new item 
+**/
+                Item<Integer> item = number.buildCompleteItem(number.newChildId(), newObject);//create item
+                number.add(item);  //just enough to add a new element to repeater and also render it
+                 }
+
+        };
+        addLink.setOutputMarkupId(true);
+        add(addLink);
+`
+
+ the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(id,modelobject) where id is the newid that you can get by quickview.newChildId().
+adding the item to quickview also means a new row will be rendered.
+
+**AjaxItemsNavigator**.
+AjaxItemsNavigator which is provided which quickview creates new rows on click.It is like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
+
+`
+        AjaxItemsNavigator navigator=new AjaxItemsNavigator("navigator",quickView);
+        add(navigator) ;
+`
+just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
+
+Quickview works well with PagingNavigator/AjaxPagingNavigator or in any other scenario where DataView works.
+
+for example to use with AjaxPagingNavigator
+
+` IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
+        final int itemsPerRequest=4;//rows created per request
+        final ReUse reuse= ReUse.DEFAULT_PAGING;//default reuse strategy that should be used with pagingnavigator
+
+        QuickView<Integer> quickView=new QuickView<Integer>("number",data,reuse,itemsPerRequest) {
+            @Override
+            protected void populate(Item<Integer> item) {
+                item.add(new Label("display",item.getModel()));
+            }
+        } ;
+        WebMarkupContainer numbers=new WebMarkupContainer("numbers");   //don't forget adding quickview to parent with any ajax navigator
+        numbers.add(quickView);
+        numbers.setOutputMarkupId(true); //don't forget required when using ajax navigators
+        add(numbers);
+        AjaxPagingNavigator navigator=new AjaxPagingNavigator("navigator",quickView);
+        add(navigator) ;
+
+`
+there is nothing new to explain ,just create quickview and pass it on to the navigator like you do with dataview.
+
+Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
+
