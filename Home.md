@@ -5,11 +5,11 @@ You can see the tags here https://github.com/vineetsemwal/quickview/tags ,downlo
 
        `
   <dependency>
-
             <groupId>com.repeater</groupId>
-            <artifactId>wicket-quickview</artifactId>
-            <version>the version you opted for like 1.5.7 or 6.0.0-beta2 etc </version>
 
+            <artifactId>wicket-quickview</artifactId>
+
+            <version>the version you opted for like 1.5.7 or 6.0.0-beta2 etc </version>
    </dependency>
 
       `
