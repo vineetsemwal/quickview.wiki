@@ -17,6 +17,7 @@ if you want the latest development code you can clone the branch which suits you
 there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
 
 **Why is it useful?**
+
  The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you render the whole repeater again or say if you remove a row you can only show that to a user by rendering the whole repeater again,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
 QuickView solves this problem for almost all of these scenarios,it can just render new row(s) as the last element(s) or as the first element without the need to rerender the whole of repeater,similarly you can remove the row/rows.the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to a reuse constant which is just an enum.the behavior of quickview depends on this enum.
 an example in quickview bundle adds a row at the end 
