@@ -3,7 +3,8 @@ QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remo
 You can see the tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0-beta2 ,it is for wicket 6.0.0-beta2 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
 **mvn install** that will install the quickview for you. to use it in your project.
 
-       `<dependency>
+       `
+<dependency>
             <groupId>com.repeater</groupId>
 
             <artifactId>wicket-quickview</artifactId>
