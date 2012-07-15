@@ -39,13 +39,10 @@ IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
             public void onClick(AjaxRequestTarget target) {
                 int newObject=list.get(list.size()-1) +1; //a model object
                 list.add( newObject);
-/** 
-creates new item 
-**/
-                Item<Integer> item = number.buildCompleteItem(number.newChildId(), newObject);//create item
+              //create item
+                Item<Integer> item = number.buildCompleteItem(number.newChildId(), newObject);
                 number.add(item);  //just enough to add a new element to repeater and also render it
                  }
-
         };
         addLink.setOutputMarkupId(true);
         add(addLink);
@@ -57,10 +54,10 @@ adding the item to quickview also means a new row will be rendered.
 **AjaxItemsNavigator**.
 AjaxItemsNavigator which is provided which quickview creates new rows on click.It is like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
 
-`
+
         AjaxItemsNavigator navigator=new AjaxItemsNavigator("navigator",quickView);
         add(navigator) ;
-`
+
 just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
 
 Quickview works well with PagingNavigator/AjaxPagingNavigator or in any other scenario where DataView works.
