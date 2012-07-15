@@ -3,16 +3,15 @@ QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remo
 You can see the tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0-beta2 ,it is for wicket 6.0.0-beta2 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
 **mvn install** that will install the quickview for you. to use it in your project.
 
-       `
-  <dependency>
+       `<dependency>
             <groupId>com.repeater</groupId>
 
             <artifactId>wicket-quickview</artifactId>
 
             <version>1.5.7 or 6.0.0-beta2 etc </version>
-   </dependency>
-
-      `
+   </dependency>`
+  
+      
 if you want the latest development code you can clone the branch which suits you.
 there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
 
@@ -88,4 +87,3 @@ for example to use with AjaxPagingNavigator
 there is nothing new to explain ,just create quickview and pass it on to the navigator like you do with dataview.
 
 Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
-
