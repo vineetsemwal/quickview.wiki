@@ -44,7 +44,6 @@ IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
             public void onClick(AjaxRequestTarget target) {
                 int newObject=list.get(list.size()-1) +1; //a model object
                 list.add( newObject);
-              //create item
                 Item<Integer> item = number.buildCompleteItem(newObject);//create new item
                 number.add(item);  //just enough to add a new element to repeater and also render it
                  }
