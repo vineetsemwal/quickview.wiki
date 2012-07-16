@@ -9,7 +9,7 @@ You can see the tags here https://github.com/vineetsemwal/quickview/tags ,downlo
 
    
        <dependency>
-            <groupId>com.repeater</groupId>
+            <groupId>repeater.aplombee</groupId>
 
             <artifactId>wicket-quickview</artifactId>
 
