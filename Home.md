@@ -27,10 +27,10 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
 an example in quickview bundle adds a row at the end 
 
 
-IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
+        IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickView<Integer> number = new QuickView<Integer>("number", data, ReUse.DEFAULT_ITEMSNAVIGATION) {
+        final QuickView<Integer> number = new QuickView<Integer>("number", data,              ReUse.DEFAULT_ITEMSNAVIGATION) {
             @Override
             protected void populate(Item<Integer> item) {
                 item.add(new Label("display", item.getModel()));
@@ -44,7 +44,7 @@ IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
             public void onClick(AjaxRequestTarget target) {
                 int newObject=list.get(list.size()-1) +1; //a model object
                 list.add( newObject);
-                Item<Integer> item = number.buildCompleteItem(newObject);//create new item
+                Item<Integer> item = number.buildItem(newObject);//create new item
                 number.add(item);  //just enough to add a new element to repeater and also render it
                  }
         };
@@ -69,8 +69,8 @@ for example to use with AjaxPagingNavigator
 
  IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
         final int itemsPerRequest=4;//rows created per request
-        final ReUse reuse= ReUse.DEFAULT_PAGING;//default reuse strategy that should be used with pagingnavigator
-
+//default reuse constant/strategy that should be used with pagingnavigator
+        final ReUse reuse= ReUse.DEFAULT_PAGING;
         QuickView<Integer> quickView=new QuickView<Integer>("number",data,reuse,itemsPerRequest) {
             @Override
             protected void populate(Item<Integer> item) {
@@ -84,6 +84,7 @@ for example to use with AjaxPagingNavigator
         AjaxPagingNavigator navigator=new AjaxPagingNavigator("navigator",quickView);
         add(navigator) ;
 
+
 there is nothing new to explain ,just create quickview and pass it on to the navigator like you do with dataview.
 
 **Please note the idea/inspiration to write quickview came from Igor Vaynberg's article** 
@@ -91,7 +92,7 @@ there is nothing new to explain ,just create quickview and pass it on to the nav
 http://wicketinaction.com/2008/10/repainting-only-newly-created-repeater-items-via-ajax/
 
 
-**thanks to heapifyman** (https://github.com/heapifyman) ,**he is the one who ported the quickview to wicket 1.5 which is no small contribution/task ! **
+**thanks to heapifyman** (https://github.com/heapifyman) **he is the one who ported the quickview to wicket 1.5 which is no small contribution/task**
 
 
  Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
