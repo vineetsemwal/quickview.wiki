@@ -69,9 +69,9 @@ Quickview works well with PagingNavigator/AjaxPagingNavigator or in any other sc
 
 for example to use with AjaxPagingNavigator
 
- IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
+        IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
         final int itemsPerRequest=4;//rows created per request
-//default reuse constant/strategy that should be used with pagingnavigator
+      //default reuse constant/strategy that should be used with pagingnavigator
         final ReUse reuse= ReUse.DEFAULT_PAGING;
         QuickView<Integer> quickView=new QuickView<Integer>("number",data,reuse,itemsPerRequest) {
             @Override
@@ -79,7 +79,8 @@ for example to use with AjaxPagingNavigator
                 item.add(new Label("display",item.getModel()));
             }
         } ;
-        WebMarkupContainer numbers=new WebMarkupContainer("numbers");   //don't forget adding quickview to parent with any ajax navigator
+       //don't forget adding quickview to parent with any ajax navigator
+        WebMarkupContainer numbers=new WebMarkupContainer("numbers");   
         numbers.add(quickView);
         numbers.setOutputMarkupId(true); //don't forget required when using ajax navigators
         add(numbers);
