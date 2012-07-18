@@ -53,8 +53,9 @@ an example in quickview bundle adds a row at the end
         add(addLink);
 
 
- the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(id,modelobject) where id is the newid that you can get by quickview.newChildId().
-adding the item to quickview also means a new row will be rendered.
+ the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(object). 
+adding the item to quickview also means a new row will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
+
 
 **AjaxItemsNavigator**.
 It is also provided in the package,it is a navigator which creates new rows on click.It works like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
