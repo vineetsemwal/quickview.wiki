@@ -30,7 +30,8 @@ an example in quickview bundle adds a row at the end
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickView<Integer> number = new QuickView<Integer>("number", data,              ReUse.DEFAULT_ITEMSNAVIGATION) {
+        final QuickView<Integer> number= new QuickView<Integer>("number",data,ReUse.DEFAULT_ITEMSNAVIGATION)
+        {
             @Override
             protected void populate(Item<Integer> item) {
                 item.add(new Label("display", item.getModel()));
