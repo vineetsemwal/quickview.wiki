@@ -56,7 +56,7 @@ an example in quickview bundle adds a row at the end
 adding the item to quickview also means a new row will be rendered.
 
 **AjaxItemsNavigator**.
-It is provided which quickview ,it creates new rows on click.It works like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
+It is also provided in the package,it is a navigator which creates new rows on click.It works like what you see in social networking applications,click on a link **more** to get more feeds/updates .the way to use it is very simple.
 
         AjaxItemsNavigator navigator=new AjaxItemsNavigator("navigator",quickView);
         add(navigator) ;
