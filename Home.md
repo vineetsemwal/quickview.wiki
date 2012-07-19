@@ -1,4 +1,4 @@
-QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remove the rows without the need to re-render the whole repeater again when used with ajax components like AjaxLink or AjaxItemsNavigator
+QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remove the rows without the need to re-render the whole repeater again in ajax use cases.
 
 **Installation**
 
