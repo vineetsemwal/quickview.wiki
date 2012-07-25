@@ -65,7 +65,7 @@ It is also provided in the package,it is a navigator which creates new rows on c
 
 just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
 
-Quickview works well with PagingNavigator/AjaxPagingNavigator or in any other scenario where DataView works.
+Quickview works well with **PagingNavigator or AjaxPagingNavigator** or in any other scenario where DataView works.
 
 for example to use with AjaxPagingNavigator
 
