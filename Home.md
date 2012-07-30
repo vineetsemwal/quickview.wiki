@@ -66,6 +66,7 @@ It is also provided in the package,it is a navigator which creates new rows on c
         add(navigator) ;
 
 just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
+
 complete example for the same is provided in the examples provided with quickview's package
 
 **AjaxPageScrollEventBehavior** 
