@@ -53,6 +53,8 @@ an example in quickview bundle adds a row at the end
         add(addLink);
 
 
+complete example for the same is provided in the examples provided with quickview's package
+
  the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(object). 
 adding the item to quickview also means a new row will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
 
@@ -64,6 +66,34 @@ It is also provided in the package,it is a navigator which creates new rows on c
         add(navigator) ;
 
 just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
+complete example for the same is provided in the examples provided with quickview's package
+
+**AjaxPageScrollEventBehavior** 
+it's an AjaxEventBehavior which fires an event when navigation-bar of Page is moved to the bottom else it just ignores the "onscroll" events.when you implement onEvent just call quickview's method addItemsForNextPage() and new rows will be created when event is fired.Add this behavior to the Page 
+for example.
+
+     //behavior added to page 
+     add(new AjaxPageScrollEventBehavior(){
+            @Override
+            protected void onEvent(AjaxRequestTarget target) {
+                 quickView.addItemsForNextPage();
+            }
+     });
+
+complete example for the same is provided in the examples provided with quickview's package
+
+**AjaxComponentScrollEventBehavior** 
+it's an AjaxEventBehavior which fires an event when navigation-bar of quickview's parent is moved to the bottom else it just ignores the "onscroll" events.when you implement onEvent just call quickview's method addItemsForNextPage() and new rows will be created when event is fired.Add this behavior to quickview's parent. for example.
+
+       //parent is quickview's parent and behavior is added to it  
+       parent.add(new AjaxComponentScrollEventBehavior(){
+            @Override
+            protected void onEvent(AjaxRequestTarget target) {
+               quickView.addItemsForNextPage();
+            }
+        });
+
+complete example for the same is provided in the examples provided with quickview's package
 
 Quickview works well with **PagingNavigator or AjaxPagingNavigator** or in any other scenario where DataView works.
 
@@ -89,6 +119,7 @@ for example to use with AjaxPagingNavigator
 
 
 there is nothing new to explain ,just create quickview and pass it on to the navigator like you do with dataview.
+complete example for the same is provided in the examples provided with quickview's package
 
 **Please note the idea/inspiration to write quickview came from Igor Vaynberg's article** 
 
