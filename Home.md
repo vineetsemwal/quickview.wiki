@@ -69,7 +69,7 @@ just enough to use AjaxItemsNavigator ,create a quickview and pass to it and tha
 
 complete example for the same is provided in the examples provided with quickview's package
 
-**AjaxPageScrollEventBehavior**  (currently supported in master branch) 
+**AjaxPageScrollEventBehavior**  (currently available in master branch) 
 
 it's an AjaxEventBehavior which fires an event when navigation-bar of Page is moved to the bottom else it just ignores the "onscroll" events.when you implement onEvent just call quickview's method addItemsForNextPage() and new rows will be created when event is fired.Add this behavior to the Page 
 for example.
@@ -84,7 +84,7 @@ for example.
 
 complete example for the same is provided in the examples provided with quickview's package
 
-**AjaxComponentScrollEventBehavior**  (currently supported in master branch)
+**AjaxComponentScrollEventBehavior**  (currently available in master branch)
 
 it's an AjaxEventBehavior which fires an event when navigation-bar of quickview's parent is moved to the bottom else it just ignores the "onscroll" events.when you implement onEvent just call quickview's method addItemsForNextPage() and new rows will be created when event is fired.Add this behavior to quickview's parent. for example.
 
