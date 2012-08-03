@@ -43,7 +43,7 @@ an example in quickview bundle adds a row at the end
         AjaxLink addLink = new AjaxLink("addLink") {
             @Override
             public void onClick(AjaxRequestTarget target) {
-                int newObject=list.get(list.size()-1) +1; //a model object
+                int newObject=19; //a model object
                 list.add( newObject);
                 Item<Integer> item = number.buildItem(newObject);//create new item
                 number.add(item);  //just enough to add a new element to repeater and also render it
