@@ -22,7 +22,7 @@ there are some very simple examples provided in the bundle you downloaded which 
 
 **Why is it useful?**
 
- The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you render the whole repeater again or say if you remove a row you can only show your change to user by rendering the whole repeater again,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
+ The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you render the whole repeater again(by repainting parent ie. adding it to AjaxRequestTarget)or say if you remove a row you can only show your change to user by rendering the whole repeater again,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
 QuickView solves this problem for almost all of these scenarios,it can just render new row(s) in the end or at the start without the need to re-render the whole of repeater depending on where you want to add the new rows,similarly you can remove the row(s).the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to use a reuse constant which is just an enum.the behavior of quickview depends on this enum.
 an example in quickview bundle adds a row at the end 
 
