@@ -77,8 +77,8 @@ for example.
      //behavior added to page 
      add(new AjaxPageScrollEventBehavior(){
             @Override
-            protected void onEvent(AjaxRequestTarget target) {
-                 quickView.addItemsForNextPage();
+            protected void onScroll(AjaxRequestTarget target) {
+                addItemsForNextPage(quickView);
             }
      });
 
@@ -91,8 +91,8 @@ it's an AjaxEventBehavior which fires an event when scroll-bar of quickview's pa
        //parent is quickview's parent and behavior is added to it  
        parent.add(new AjaxComponentScrollEventBehavior(){
             @Override
-            protected void onEvent(AjaxRequestTarget target) {
-               quickView.addItemsForNextPage();
+             protected void onScroll(AjaxRequestTarget target) {
+                addItemsForNextPage(quickView);
             }
         });
 
