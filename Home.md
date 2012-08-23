@@ -28,8 +28,8 @@ there are some very simple examples provided in the bundle you downloaded which 
 
 The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you add parent to AjaxRequestTarget(which cause re-rendering of the whole repeater) or say if you remove a row you can only show your change to user by adding parent to AjaxRequestTarget,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
 QuickView solves this problem for almost all of these scenarios,it can just render new row(s) in the end or at the start without the need to re-render the whole of repeater depending on where you want to add the new rows,similarly you can remove the row(s).the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to use a reuse constant which is just an enum.the behavior of quickview depends on this enum.
-an example in quickview bundle adds a row at the end 
-
+      
+**Add new row in QuickView**
 
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
@@ -61,7 +61,7 @@ complete example for the same is provided in the examples provided in the packag
  the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(object). 
 adding the item to quickview also means a new row will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
 
-**Adding row in QuickGridView**
+**Add new row in QuickGridView**
 
 
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
@@ -151,6 +151,7 @@ it's an AjaxEventBehavior which fires an event when scroll-bar of quickview's pa
 
 complete example for the same is provided in the examples provided with quickview's package
 
+the way to 
 Quickview works well with **PagingNavigator or AjaxPagingNavigator** or in any other scenario where DataView works.
 
 for example to use with AjaxPagingNavigator
