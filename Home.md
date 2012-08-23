@@ -1,6 +1,6 @@
-QuickView is a wicket component(RepeatingView) ,it lets you add and remove the rows without the need to re-render the whole repeater again in ajax use cases.
+QuickView is a wicket component(RepeatingView) ,it lets you add or remove the rows without the need to re-render the whole repeater again in ajax use cases.
 
-QuickGridView extends QuickView ,items are added in rows and columns in table/grid format.it lets you add and remove the rows without the need to re-render the whole repeater again in ajax use cases.
+QuickGridView extends QuickView ,items are added in rows and columns in table/grid format.it lets you add or remove the rows without the need to re-render the whole repeater again in ajax use cases.
 
 QuickGridView is currently only available in master branch
 
