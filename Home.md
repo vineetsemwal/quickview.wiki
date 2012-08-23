@@ -2,6 +2,8 @@ QuickView is a wicket component(RepeatingView) ,it lets you add new rows or remo
 
 QuickGridView extends QuickView ,items are added in rows and columns in table/grid format.it lets you add new rows or remove the rows without the need to re-render the whole repeater again in ajax use cases.
 
+QuickGridView is currently only available in master branch
+
 **Installation**
 
 You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0-beta3 ,it is for wicket 6.0.0-beta3 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
@@ -85,21 +87,18 @@ adding the item to quickview also means a new row will be rendered.there is no n
 
             @Override
             public void onClick(AjaxRequestTarget target) {
-                int newObject=list.get(list.size()-1) +1;
+                int newObject=19;//cell's modelobject
                 list.add( newObject);
                 QuickGridView.RowItem<Integer> row=number.buildRowItem(); //new row created
                 // cell created
                 QuickGridView.CellItem<Integer> cell1 = number.buildCellItem(newObject); 
-
-                int newObject2=list.get(list.size()-1) +1;
+                int newObject2=20;//cell's modelobject
                 list.add( newObject2);
                //another cell created
                 QuickGridView.CellItem<Integer> cell2 = number.buildCellItem(newObject2); 
                 number.addCells(row,cell1,cell2);    //add cells to row
                 number.addRow(row);    //just enough to add row and render it
-
             }
-
         };
 
 
@@ -112,9 +111,16 @@ It is also provided in the package,it is a navigator which creates new rows on c
         AjaxItemsNavigator navigator=new AjaxItemsNavigator("navigator",quickView);
         add(navigator) ;
 
-just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
+   just enough to use AjaxItemsNavigator ,create a quickview and pass to it and that's it.
 
-complete example for the same is provided in the examples provided with quickview's package
+  **AjaxItemsNavigator with QuickGridView**
+
+      AjaxItemsNavigator navigator=new AjaxItemsNavigator("nav",gridView);
+     add(navigator);
+
+just enough to use AjaxItemsNavigator with QuickGridView,create a QuickGridView and pass to it and that's it.
+
+complete example for the same is provided in the examples provided in the package
 
 **AjaxPageScrollEventBehavior**  (currently available in master branch) 
 
