@@ -152,8 +152,7 @@ it's an AjaxEventBehavior which fires an event when scroll-bar of quickview's pa
 complete example for the same is provided in the examples provided with quickview's package
 
  
-Quickview works well with **PagingNavigator or AjaxPagingNavigator** or in any other scenario where DataView works.
-
+Quickview works well with **PagingNavigator or AjaxPagingNavigator** 
 for example to use with AjaxPagingNavigator
 
         IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
