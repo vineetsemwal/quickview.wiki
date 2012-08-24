@@ -151,7 +151,7 @@ it's an AjaxEventBehavior which fires an event when scroll-bar of quickview's pa
 
 complete example for the same is provided in the examples provided with quickview's package
 
-the way to 
+ 
 Quickview works well with **PagingNavigator or AjaxPagingNavigator** or in any other scenario where DataView works.
 
 for example to use with AjaxPagingNavigator
