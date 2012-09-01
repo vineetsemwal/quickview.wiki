@@ -17,7 +17,7 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version>1.5.7 or 6.0.0-beta3 etc </version>
+            <version>1.5.7 or 6.0.0 </version>
         </dependency>
   
       
