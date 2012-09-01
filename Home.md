@@ -6,7 +6,7 @@ QuickGridView is currently only available in master branch
 
 **Installation**
 
-You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0-beta3 ,it is for wicket 6.0.0-beta3 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
+You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0 ,it is for wicket 6.0.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
 **mvn install** that will install the quickview for you. 
 
 **To use it in your project**
@@ -17,7 +17,7 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version>1.5.7 or 6.0.0 </version>
+            <version> 6.0.0 </version>
         </dependency>
   
       
