@@ -2,8 +2,6 @@ QuickView is a wicket component(RepeatingView) ,it lets you add or remove the ro
 
 QuickGridView extends QuickView ,it renders items in rows and columns in table/grid format.it also lets you add or remove the rows without the need to re-render the whole repeater again in ajax use cases.the way of using QuickGridView is almost like GridView.
 
-QuickGridView is currently only available in master branch
-
 **Installation**
 
 You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.0.0 ,it is for wicket 6.0.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
