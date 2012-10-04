@@ -17,9 +17,9 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <version> 6.0.0 </version>
         </dependency>
-  
+  **1.5's branch is also supported now**
       
-if you want the latest development code you can clone the master branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
+if you want the latest development code you can clone the master or 1.5's branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
 
 **Why is it useful?**
 
