@@ -20,7 +20,6 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
   
       
 if you want the latest development code you can clone the master branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
-currently 1.5's branch is lagging behind and not supported.
 
 **Why is it useful?**
 
@@ -181,9 +180,6 @@ http://wicketinaction.com/2008/10/repainting-only-newly-created-repeater-items-v
 
 
 **thanks to heapifyman** (https://github.com/heapifyman) **he is the one who ported the quickview to wicket 1.5 which is no small contribution/task**
-
-
-**currently 1.5's branch is lagging behind and not supported**
 
 
  Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
