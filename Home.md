@@ -31,7 +31,7 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickView<Integer> number= new QuickView<Integer>("number",data,ReUse.DEFAULT_ITEMSNAVIGATION)
+        final QuickView<Integer> number= new QuickView<Integer>("number",data,ReUse.ITEMSNAVIGATION)
         {
             @Override
             protected void populate(Item<Integer> item) {
@@ -55,7 +55,7 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
 
 complete example for the same is provided in the examples provided in the package
 
- the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.DEFAULT_ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(object). 
+ the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.ITEMSNAVIGATION which is one of the reuse constant that you have to use. in ajaxlink's onclick you create a new item by just calling builditem(object). 
 adding the item to quickview also means a new row will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
 
 **Add new row in QuickGridView**
@@ -65,7 +65,7 @@ adding the item to quickview also means a new row will be rendered.there is no n
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //parent for quickview
         numbers.setOutputMarkupId(true);  //needed for ajax
         final QuickGridView<Integer> number=new QuickGridView<Integer>("number",data,       
-        ReUse.DEFAULT_ITEMSNAVIGATION) {   
+        ReUse.ITEMSNAVIGATION) {   
             @Override
             protected void populate(CellItem<Integer> item) {
                 item.add(new Label("display", item.getModel()));
@@ -154,8 +154,8 @@ for example to use with AjaxPagingNavigator
 
         IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
         final int itemsPerRequest=4;//rows created per request
-      //default reuse constant/strategy that should be used with pagingnavigator
-        final ReUse reuse= ReUse.DEFAULT_PAGING;
+      // preferred reuse constant/strategy for paging
+        final ReUse reuse= ReUse.PAGING;
         QuickView<Integer> quickView=new QuickView<Integer>("number",data,reuse,itemsPerRequest) {
             @Override
             protected void populate(Item<Integer> item) {
