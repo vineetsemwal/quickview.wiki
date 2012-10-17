@@ -84,17 +84,13 @@ adding the item to quickview also means a new row will be rendered.there is no n
 
             @Override
             public void onClick(AjaxRequestTarget target) {
-                int newObject=19;//cell's modelobject
-                list.add( newObject);
-                QuickGridView.RowItem<Integer> row=number.buildRowItem(); //new row created
-                // cell created
-                QuickGridView.CellItem<Integer> cell1 = number.buildCellItem(newObject); 
-                int newObject2=20;//cell's modelobject
-                list.add( newObject2);
-               //another cell created
-                QuickGridView.CellItem<Integer> cell2 = number.buildCellItem(newObject2); 
-                number.addCells(row,cell1,cell2);    //add cells to row
-                number.addRow(row);    //just enough to add row and render it
+                int newObject=10,newObject=20;                   
+                List<Integer>newOnes=new ArrayList<Integer>();
+                newOnes.add(newObject);
+                newOnes.add(newObject2);
+                //just enough to add new rows  and corresponding cells
+                 number.addRowsAtStart(data.iterator());
+
             }
         };
 
