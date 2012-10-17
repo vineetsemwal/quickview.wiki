@@ -89,7 +89,7 @@ adding the item to quickview also means a new row will be rendered.there is no n
                 newOnes.add(newObject);
                 newOnes.add(newObject2);
                 //just enough to add new rows  and corresponding cells
-                 number.addRowsAtStart(data.iterator());
+                 number.addRows(data.iterator());
 
             }
         };
