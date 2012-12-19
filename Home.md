@@ -50,7 +50,7 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
             public void onClick(AjaxRequestTarget target) {
                 int newObject=list.get(list.size()-1) +1;
                 list.add( newObject);
-               //just enough to create a new row at last
+               //just enough to create and add a new item at last
                 number.addNewItems(newObject);  
                  }
         };
