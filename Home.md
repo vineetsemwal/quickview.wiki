@@ -4,7 +4,7 @@ QuickGridView extends QuickView ,it renders items in rows and columns in table/g
 
 **Installation**
 
-You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.1.0 ,it is for wicket 6.1.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
+You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a tag wicket-quickview-6.4.0 ,it is for wicket 6.4.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
 **mvn install** that will install the quickview for you. 
 
 **To use it in your project**
@@ -15,7 +15,7 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version> 6.1.0 </version>
+            <version> 6.4.0 </version>
         </dependency>
   **1.5's branch is also supported now**
       
@@ -24,14 +24,18 @@ if you want the latest development code you can clone the master or 1.5's branch
 **Why is it useful?**
 
 The repeaters wicket have like DataView are amazing  but they can't be partially updated with ajax so you can't basically render new rows unless you add parent to AjaxRequestTarget(which cause re-rendering of the whole repeater) or say if you remove a row you can only show your change to user by adding parent to AjaxRequestTarget,this can work in some scenarios but it might not be acceptable at places where performance is the concern ,you just don't want to retrieve the whole data again and then render all of that again.not good at server side,not good at client/user side.
-QuickView solves this problem for almost all of these scenarios,it can just render new row(s) in the end or at the start without the need to re-render the whole of repeater depending on where you want to add the new rows,similarly you can remove the row(s).the way of using quickview is exactly like dataview so basically there is nothing new to learn,the only difference is you need to use a reuse constant which is just an enum.the behavior of quickview depends on this enum.
+QuickView solves this problem for almost all of these scenarios,it can just render new row(s) in the end or at the start without the need to re-render the whole of repeater depending on where you want to add the new rows,similarly you can remove the row(s).the way of using quickview is exactly like dataview in fact by default QuickView by default works fine in case of paging use case (ie. in case where whole View is re-rendered) from 6.4.0 release in 6.x branch and from 1.5.9.2 release in 1.5.x branch. This is because it by default uses DefaultQuickReuseStrategy(which implements IQuickReuseStrategy). there are few ready-made strategies provided in the package,user can create new ones if he wishes to.
+
+**Please note IQuickReuseStrategy is replacement for Reuse constant in earlier versions ** 
+
+
       
 **Add new row in QuickView**
 
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickView<Integer> number= new QuickView<Integer>("number",data,ReUse.ITEMSNAVIGATION)
+        final QuickView<Integer> number= new QuickView<Integer>("number",data)
         {
             @Override
             protected void populate(Item<Integer> item) {
@@ -44,10 +48,10 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
         AjaxLink addLink = new AjaxLink("addLink") {
             @Override
             public void onClick(AjaxRequestTarget target) {
-                int newObject=19; //a model object
+                int newObject=list.get(list.size()-1) +1;
                 list.add( newObject);
-                Item<Integer> item = number.buildItem(newObject);//create new item
-                number.add(item);  //just enough to add a new element to repeater and also render it
+               //just enough to create a new row at last
+                number.addNewItems(newObject);  
                  }
         };
                add(addLink);
@@ -55,8 +59,8 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
 
 complete example for the same is provided in the examples provided in the package
 
- the above code might look very familiar to you,using quickview looks exactly like a dataview infact there is nothing new to explain a part from ReUse.ITEMSNAVIGATION which is a reuse constant meant to tell quickview the type of behavior to follow.Reuse constants are explained in javadoc. in ajaxlink's onclick you create a new item by just calling builditem(object). 
-adding the item to quickview also means a new row will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
+ the above code might look very familiar to you,using quickview looks exactly like a dataview . in ajaxlink's onclick you create a new item by just using quickview.addNewItems(newObject). 
+adding the item to quickview also means a new row/item will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
 
 **Add new row in QuickGridView**
 
@@ -64,8 +68,7 @@ adding the item to quickview also means a new row will be rendered.there is no n
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //parent for quickview
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickGridView<Integer> number=new QuickGridView<Integer>("number",data,       
-        ReUse.ITEMSNAVIGATION) {   
+        final QuickGridView<Integer> number=new QuickGridView<Integer>("number",data) {   
             @Override
             protected void populate(CellItem<Integer> item) {
                 item.add(new Label("display", item.getModel()));
@@ -150,9 +153,8 @@ for example to use with AjaxPagingNavigator
 
         IDataProvider<Integer> data=new ListDataProvider<Integer>(list);
         final int itemsPerRequest=4;//rows created per request
-      // preferred reuse constant/strategy for paging
-        final ReUse reuse= ReUse.PAGING;
-        QuickView<Integer> quickView=new QuickView<Integer>("number",data,reuse,itemsPerRequest) {
+        // quickview by default works fine for paging 
+        QuickView<Integer> quickView=new QuickView<Integer>("number",data,itemsPerRequest) {
             @Override
             protected void populate(Item<Integer> item) {
                 item.add(new Label("display",item.getModel()));
