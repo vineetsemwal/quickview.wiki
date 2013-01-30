@@ -118,7 +118,7 @@ just enough to use AjaxItemsNavigator with QuickGridView,create a QuickGridView 
 
 complete example for the same is provided in the examples provided in the package
 
-**AjaxPageScrollEventBehavior**  (currently available in master branch) 
+**AjaxPageScrollEventBehavior**  
 
 it's an AjaxEventBehavior which fires an event when scroll-bar of Page is moved to the bottom else it just ignores the "scroll" events.when you implement onScroll just call the behavior's addItemsForNextPage(quickview) and new rows will be created when scroll event is fired.Add this behavior to the Page 
 for example.
@@ -133,7 +133,7 @@ for example.
 
 complete example for the same is provided in the examples provided with quickview's package
 
-**AjaxComponentScrollEventBehavior**  (currently available in master branch)
+**AjaxComponentScrollEventBehavior**  
 
 it's an AjaxEventBehavior which fires an event when scroll-bar of quickview's parent is moved to the bottom else it just ignores the "scroll" events.when you implement onScroll just call the behavior's addItemsForNextPage(quickview) and new rows will be created when scroll event is fired.Add this behavior to quickview's parent. for example.
 
