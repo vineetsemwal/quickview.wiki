@@ -180,4 +180,4 @@ http://wicketinaction.com/2008/10/repainting-only-newly-created-repeater-items-v
 **thanks to heapifyman** (https://github.com/heapifyman) **he is the one who ported the quickview to wicket 1.5 which is no small contribution/task**
 
 
- Please try examples and use quickview where ever you want to,if there is some bug or it doesn't give you expected behavior, create an issue ! :)
+ Please try examples and use quickview where ever you want to,if there is some bug or if it doesn't give you expected behavior.., create an issue ! :)
