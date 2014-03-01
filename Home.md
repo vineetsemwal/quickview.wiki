@@ -2,6 +2,8 @@ QuickView is a wicket component(RepeatingView) ,it lets you add or remove the ro
 
 QuickGridView extends QuickView ,it renders items in rows and columns in table/grid format.it also lets you add or remove the rows without the need to re-render the whole repeater again in ajax use cases.the way of using QuickGridView is almost like GridView.
 
+
+
 **Installation**
 
 You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a release tag wicket-quickview-6.13.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
@@ -32,10 +34,15 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
       
 **Add new row in QuickView**
 
-        IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
+        Component start=new EmptyPanel("start");      
+        Component end =new EmptyPanel("end");
+   /*start and end are boundaries that are used to determine start and end of quickview in markup
+   the boundaries concept is added new and will be available in 6.14.0
+  */ 
+  IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickView<Integer> number= new QuickView<Integer>("number",data)
+        final QuickView<Integer> number= new QuickView<Integer>("number",data,start,end)
         {
             @Override
             protected void populate(Item<Integer> item) {
@@ -59,16 +66,18 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
 
 complete example for the same is provided in the examples provided in the package
 
+
  the above code might look very familiar to you,using quickview looks exactly like a dataview . in ajaxlink's onclick you create a new item by just using quickview.addNewItems(newObject). 
 adding the item to quickview also means a new row/item will be rendered.there is no need to add quickview'parent to the ajaxlink in above code and you should also NOT do that as it will mean the whole quickview is rendered again which is what you don't want in current case.
 
 **Add new row in QuickGridView**
 
-
+       Component start=new EmptyPanel("start");      
+        Component end =new EmptyPanel("end");
         IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //parent for quickview
         numbers.setOutputMarkupId(true);  //needed for ajax
-        final QuickGridView<Integer> number=new QuickGridView<Integer>("number",data) {   
+        final QuickGridView<Integer> number=new QuickGridView<Integer>("number",data,start,end) {   
             @Override
             protected void populate(CellItem<Integer> item) {
                 item.add(new Label("display", item.getModel()));
