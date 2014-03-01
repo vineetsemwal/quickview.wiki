@@ -34,12 +34,15 @@ QuickView solves this problem for almost all of these scenarios,it can just rend
       
 **Add new row in QuickView**
 
-        Component start=new EmptyPanel("start");      
+       
+      /*
+      start and end are boundaries that are used to determine start and end of
+       quickview in markup
+       the boundaries concept is added new and will be available in 6.14.0
+      */
+       Component start=new EmptyPanel("start");      
         Component end =new EmptyPanel("end");
-   /*start and end are boundaries that are used to determine start and end of quickview in markup
-   the boundaries concept is added new and will be available in 6.14.0
-  */ 
-  IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
+        IDataProvider<Integer> data = new ListDataProvider<Integer>(list);
         WebMarkupContainer numbers = new WebMarkupContainer("numbers");   //quickview's parent
         numbers.setOutputMarkupId(true);  //needed for ajax
         final QuickView<Integer> number= new QuickView<Integer>("number",data,start,end)
