@@ -6,7 +6,7 @@ QuickGridView extends QuickView ,it renders items in rows and columns in table/g
 
 **Installation**
 
-You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a release tag wicket-quickview-6.13.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
+You can see the release tags here https://github.com/vineetsemwal/quickview/tags ,download the version which suits you,for example you see there is  a release tag wicket-quickview-7.0.0 ,you can download the zip or tar.gz , decompress what you downloaded and step into directory and do a 
 **mvn install** that will install the quickview for you. 
 
 **To use it in your project**
@@ -17,11 +17,12 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version> 6.13.0 </version>
+            <version> 7.0.0 </version>
         </dependency>
-  **1.5's branch is also supported now**
+**6.x branch is supported too**  
+**1.5's branch is not supported now**
       
-if you want the latest development code you can clone the master or 1.5's branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
+if you want the latest development code you can clone the master or 6.x's branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
 
 **Why is it useful?**
 
