@@ -17,12 +17,15 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version> 7.0.0 </version>
+            <version> 8.0.0 </version>
         </dependency>
+**7.x branch is supported too**
 **6.x branch is supported too**  
 **1.5's branch is not supported now**
       
-if you want the latest development code you can clone the master or 6.x's branch.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
+quickview-8 is for wicket-8 ,quickview-7 is for wicket-7 ,quickview-6 is for wicket-6 . 
+
+if you want the latest development code you can clone the master.there are some very simple examples provided in the bundle you downloaded which demonstrates how quickview works.
 
 **Why is it useful?**
 
