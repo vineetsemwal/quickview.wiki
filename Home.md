@@ -19,7 +19,9 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <version> 8.0.0 </version>
         </dependency>
+
 **7.x branch is supported too**
+
 **6.x branch is supported too**  
 **1.5's branch is not supported now**
       
