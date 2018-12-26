@@ -17,7 +17,7 @@ You can see the release tags here https://github.com/vineetsemwal/quickview/tags
 
             <artifactId>wicket-quickview</artifactId>
 
-            <version> 8.1.0 </version>
+            <version> 8.2.0 </version>
         </dependency>
 
 **7.x branch is supported too**
